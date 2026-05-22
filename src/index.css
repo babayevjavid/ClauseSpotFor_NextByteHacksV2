@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --color-surface: #12161e;
+  --color-surface-raised: #1a2030;
+  --color-surface-overlay: #222a3c;
+  --color-border: #2e3648;
+  --color-muted: #8b95a8;
+  --color-accent: #d4a054;
+  --color-accent-dim: #b8843a;
+  --color-danger: #f07178;
+  --color-warning: #e8c468;
+  --color-info: #7dcfff;
+  --color-safe: #73daca;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen bg-[#0a0d12] font-sans text-[#e8ecf4] antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212, 160, 84, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(125, 207, 255, 0.06), transparent);
+}
+
+::selection {
+  background: rgba(212, 160, 84, 0.35);
+}
+
+textarea::placeholder {
+  @apply text-[#5c6678];
+}
+
+.mark-high {
+  background: rgba(240, 113, 120, 0.28);
+  border-bottom: 2px solid var(--color-danger);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.mark-medium {
+  background: rgba(232, 196, 104, 0.22);
+  border-bottom: 2px solid var(--color-warning);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.mark-low {
+  background: rgba(125, 207, 255, 0.18);
+  border-bottom: 2px solid var(--color-info);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.highlight-active {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out forwards;
+}
